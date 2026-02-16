@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norry's Digital Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Intro Overlay -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-content">
+            <div class="intro-glitch-n" data-text="N">N</div>
+            <p class="intro-text">Connecting to Norry's Room...</p>
+            <div class="intro-loader">
+                <div class="intro-loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle Sound">
+        <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+    </button>
+
+    <!-- Ambient Sound -->
+    <audio id="ambientSound" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-logo">NORRY</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#streaming">Stream</a></li>
+            <li><a href="#content">Content</a></li>
+            <li><a href="#community">Community</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="grid-overlay"></div>
+            <div class="particles" id="particles"></div>
+            <div class="scanlines"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title glitch" data-text="NORRY" data-tooltip="Hey there! Welcome to my digital room!" id="heroTitle">NORRY</h1>
+            <p class="hero-subtitle">Welcome to my digital room.</p>
+            <p class="hero-secondary">Indonesian VTuber • Streamer • Digital Creator</p>
+            <p class="hero-status" id="heroStatus"></p>
+            <button class="hero-btn" id="enterBtn">ENTER</button>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="personal-quote">"Creating connections through digital art, one stream at a time."</p>
+            <div class="about-grid">
+                <div class="about-card hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="avatar-frame">
+                            <img src="Gemini_Generated_Image_7xdhn17xdhn17xdh.png" alt="Norry's Profile Picture" class="avatar-image">
+                        </div>
+                        <h3>Norry</h3>
+                        <p class="tagline">Digital Soul in Cyberspace</p>
+                        <div class="stats">
+                            <div class="stat">
+                                <span class="stat-value">100K+</span>
+                                <span class="stat-label">Followers</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">500+</span>
+                                <span class="stat-label">Streams</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">50+</span>
+                                <span class="stat-label">Collaborations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <div class="info-panel hologram-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <h3>Digital Profile</h3>
+                        <ul class="profile-list">
+                            <li>
+                                <span class="label">Name</span>
+                                <span class="value">Norry</span>
+                            </li>
+                            <li>
+                                <span class="label">Origin</span>
+                                <span class="value">Indonesia</span>
+                            </li>
+                            <li>
+                                <span class="label">Debut</span>
+                                <span class="value">2023</span>
+                            </li>
+                            <li>
+                                <span class="label">Personality</span>
+                                <span class="value">Chill • Friendly • Creative</span>
+                            </li>
+                            <li>
+                                <span class="label">Likes</span>
+                                <span class="value">Gaming • Music • Tech</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Streaming Section -->
+    <section class="streaming" id="streaming">
+        <div class="container">
+            <h2 class="section-title">Streaming Corner</h2>
+            <div class="streaming-grid">
+                <div class="live-status hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="live-badge" id="liveBadge">
+                        <span class="live-dot"></span>
+                        LIVE
+                    </div>
+                    <div class="stream-preview">
+                        <div class="preview-placeholder">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="stream-info">
+                        <h3>Not Streaming Right Now</h3>
+                        <p>Catch me live on my next stream!</p>
+                    </div>
+                </div>
+                <div class="schedule-panel hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <h3>Stream Schedule</h3>
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="day">Monday</div>
+                            <div class="time">8:00 PM - 12:00 AM</div>
+                            <div class="activity">Gaming Night</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="day">Wednesday</div>
+                            <div class="time">8:00 PM - 12:00 AM</div>
+                            <div class="activity">Just Chatting</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="day">Friday</div>
+                            <div class="time">9:00 PM - 1:00 AM</div>
+                            <div class="activity">Collab Stream</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="day">Saturday</div>
+                            <div class="time">7:00 PM - 11:00 PM</div>
+                            <div class="activity">Special Event</div>
+                        </div>
+                    </div>
+                    <p class="timezone">All times in UTC+7 (WIB)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content" id="content">
+        <div class="container">
+            <h2 class="section-title">Content & Clips</h2>
+            <div class="content-grid">
+                <div class="content-card hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="content-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </div>
+                    <h3>YouTube</h3>
+                    <p>Highlights, compilations, and original content</p>
+                    <a href="https://www.youtube.com/@NorryCH" class="content-link" target="_blank" rel="noopener noreferrer">Visit Channel →</a>
+                </div>
+                <div class="content-card hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="content-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+                        </svg>
+                    </div>
+                    <h3>Twitch</h3>
+                    <p>Live streams, archives, and clipped moments</p>
+                    <a href="https://www.twitch.tv/norryzzz" class="content-link" target="_blank" rel="noopener noreferrer">Watch Live →</a>
+                </div>
+                <div class="content-card hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="content-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                        </svg>
+                    </div>
+                    <h3>TikTok</h3>
+                    <p>Short clips, behind the scenes, and fun moments</p>
+                    <a href="https://www.tiktok.com/@norrych" class="content-link" target="_blank" rel="noopener noreferrer">View Videos →</a>
+                </div>
+                <div class="content-card hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="content-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </div>
+                    <h3>X</h3>
+                    <p>Updates, interactions, and community moments</p>
+                    <a href="https://x.com/NorryE49914" class="content-link" target="_blank" rel="noopener noreferrer">Follow Me →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community" id="community">
+        <div class="container">
+            <h2 class="section-title">Community</h2>
+            <div class="community-grid">
+                <div class="discord-panel hologram-card" data-tilt>
+                    <div class="card-glow"></div>
+                    <div class="discord-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                    </div>
+                    <h3>Join Our Discord</h3>
+                    <p>Connect with fellow Norry fans! Chat, get updates, and be part of the community.</p>
+                    <div class="discord-stats">
+                        <div class="discord-stat">
+                            <span class="count">12K+</span>
+                            <span class="label">Members</span>
+                        </div>
+                        <div class="discord-stat">
+                            <span class="count">500+</span>
+                            <span class="label">Online</span>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/NVjQd82J" class="discord-btn" target="_blank" rel="noopener noreferrer">Join Discord</a>
+                </div>
+                <div class="community-info">
+                    <div class="info-card hologram-card" data-tilt>
+                        <div class="card-glow"></div>
+                        <h3>Why Join?</h3>
+                        <ul class="benefits-list">
+                            <li>🎮 Exclusive game sessions</li>
+                            <li>💬 Direct interaction with Norry</li>
+                            <li>📢 Early announcements</li>
+                            <li>🎉 Community events & giveaways</li>
+                            <li>🤝 Make new friends</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section class="social" id="social">
+        <div class="container">
+            <h2 class="section-title">Connect With Me</h2>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@NorryCH" class="social-link" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" alt="YouTube Logo">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+                <a href="https://www.twitch.tv/norryzzz" class="social-link" aria-label="Twitch" title="Twitch" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" alt="Twitch Logo">
+                        <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+                    </svg>
+                </a>
+                <a href="https://x.com/NorryE49914" class="social-link" aria-label="X" title="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" alt="X Logo">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <a href="https://www.tiktok.com/@norrych" class="social-link" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" alt="TikTok Logo">
+                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/norryxd/" class="social-link" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" alt="Instagram Logo">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">NORRY</div>
+                <p class="footer-text">© 2024 Norry. All rights reserved.</p>
+                <p class="footer-tagline">Made with 💜 in the digital realm</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
